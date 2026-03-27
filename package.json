@@ -1,0 +1,30 @@
+{
+    "name": "certificate-verifier",
+    "version": "1.0.0",
+    "description": "Decentralized Certificate Verifier with QR Code and Blockchain",
+    "main": "server/index.js",
+    "scripts": {
+        "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+        "dev:server": "cd server && npm start",
+        "dev:client": "cd client && npm start",
+        "dev:contracts": "cd contracts && npx hardhat node",
+        "install:all": "npm install && cd client && npm install && cd ../server && npm install && cd ../contracts && npm install",
+        "test": "cd contracts && npx hardhat test",
+        "compile": "cd contracts && npx hardhat compile",
+        "deploy:local": "cd contracts && npx hardhat run scripts/deploy.js --network localhost",
+        "deploy:sepolia": "cd contracts && npx hardhat run scripts/deploy.js --network sepolia",
+        "build": "cd client && npm run build"
+    },
+    "keywords": [
+        "certificate",
+        "verifier",
+        "blockchain",
+        "ethereum",
+        "qr-code"
+    ],
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}
